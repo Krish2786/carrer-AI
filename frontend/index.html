@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Mentor Hub - Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <h3>AI Mentor Hub</h3>
+            <button id="menu-toggle-inside" class="menu-button">☰</button>
+        </div>
+<ul class="sidebar-menu">
+    <li><a href="index.html" class="sidebar-item">
+        <i class="fas fa-th-large"></i><span>Dashboard</span>
+    </a></li>
+    <li><a href="resume.html" class="sidebar-item active"> <i class="fas fa-file-alt"></i><span>AI Resume Builder</span>
+    </a></li>
+    <li><a href="#" class="sidebar-item">
+        <i class="fas fa-history"></i><span>History</span>
+    </a></li>
+</ul>
+    </nav>
+    
+    <button id="menu-toggle-outside" class="menu-button">☰</button>
+
+    <div class="main-content">
+        <header>
+            <h1>Career & Skills Advisor</h1>
+            <p>Get tailored recommendations for your future in India's evolving job market.</p>
+        </header>
+
+        <form id="profile-form">
+            <label for="interests">What are your interests and passions?</label>
+            <textarea id="interests" rows="3" placeholder="e.g., Technology, creative arts..."></textarea>
+            
+            <label for="skills">What skills do you currently have?</label>
+            <textarea id="skills" rows="3" placeholder="e.g., Python, good communication..."></textarea>
+            
+            <label for="background">What is your academic background?</label>
+            <textarea id="background" rows="3" placeholder="e.g., B.Tech in Computer Science..."></textarea>
+            
+            <button type="submit">Get Career Advice</button>
+        </form>
+
+        <div id="skill-verification-section" class="skill-verifier">
+    <h2>Test Your Skills</h2>
+    <p>Enter a skill from your list above to get a quick quiz and verify your knowledge.</p>
+    <div class="skill-input-group">
+        <input type="text" id="skill-to-verify" placeholder="e.g., Python">
+        <button id="start-quiz-btn">Start Quiz</button>
+    </div>
+</div>
+
+
+<div id="quiz-modal" class="modal-container hidden">
+    <div class="modal-content">
+        <h2 id="quiz-question">Question placeholder...</h2>
+        <div id="quiz-options" class="quiz-options">
+            </div>
+        <p id="quiz-feedback"></p>
+        <button id="quiz-next-btn">Next</button>
+    </div>
+</div>
+
+        <div id="results-container" class="hidden">
+            <div id="advice-output"></div>
+            <div id="follow-up-section" class="hidden">
+                <div id="conversation-history"></div>
+                <form id="follow-up-form">
+                    <input type="text" id="follow-up-input" placeholder="Ask a follow-up question..." autocomplete="off">
+                    <button type="submit">Send</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

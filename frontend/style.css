@@ -1,0 +1,588 @@
+/* --- General Body & Font Styles --- */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f8f9fa;
+    color: #3c4043;
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+    box-sizing: border-box;
+    margin: 0;
+}
+
+/* --- Main Content Wrapper --- */
+.main-content {
+    transition: margin-left 0.3s ease-in-out;
+    width: 100%;
+    max-width: 850px;
+    margin-top: 5vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* --- Form and Header --- */
+header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    font-weight: 500;
+    color: #1a73e8;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #5f6368;
+    font-size: 1.1rem;
+}
+
+#profile-form {
+    width: 100%;
+    background: #fff;
+    padding: 30px 40px;
+    border-radius: 12px;
+    border: 1px solid #dfe1e5;
+    box-shadow: 0 1px 6px rgba(32, 33, 36, .05);
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #202124;
+    font-size: 0.9rem;
+}
+
+textarea {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #dfe1e5;
+    font-family: inherit;
+    font-size: 1rem;
+    margin-bottom: 25px;
+    box-sizing: border-box;
+    transition: border-color 0.3s;
+    resize: vertical;
+}
+
+textarea:focus {
+    outline: none;
+    border-color: #1a73e8;
+}
+
+button {
+    width: auto;
+    padding: 10px 24px;
+    background-color: #1a73e8;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+#profile-form button {
+    float: right;
+}
+
+/* --- Results & Follow-up --- */
+#results-container {
+    width: 100%;
+    margin-top: 40px;
+}
+
+.hidden {
+    display: none;
+}
+
+#advice-output .introduction {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    background-color: #e8f0fe;
+    color: #174ea6;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.career-card {
+    background: #fff;
+    border: 1px solid #dfe1e5;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 6px rgba(32, 33, 36, .05);
+}
+
+.career-card h3 {
+    margin-top: 0;
+    color: #1a73e8;
+}
+
+.career-card p {
+    margin-bottom: 10px;
+}
+
+.career-card .suitability {
+    font-weight: 500;
+}
+
+#advice-output .roadmap-section,
+#advice-output .motivation-section {
+    margin-top: 30px;
+}
+
+#follow-up-section {
+    margin-top: 40px;
+    border-top: 1px solid #dfe1e5;
+    padding-top: 30px;
+}
+
+#conversation-history {
+    margin-bottom: 20px;
+    max-height: 400px;
+    overflow-y: auto;
+    padding-right: 10px;
+}
+
+.chat-message {
+    padding: 12px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    max-width: 80%;
+    line-height: 1.5;
+}
+
+.user-message {
+    background-color: #e8f0fe;
+    color: #174ea6;
+    margin-left: auto;
+    border-bottom-right-radius: 0;
+}
+
+.ai-message {
+    background-color: #f1f3f4;
+    color: #3c4043;
+    margin-right: auto;
+    border-bottom-left-radius: 0;
+}
+
+#follow-up-form {
+    display: flex;
+    gap: 10px;
+}
+
+#follow-up-input {
+    flex-grow: 1;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #dfe1e5;
+    font-size: 1rem;
+}
+
+#follow-up-input:focus {
+    outline: none;
+    border-color: #1a73e8;
+}
+
+#follow-up-form button {
+    float: none;
+}
+
+/* --- Sidebar Styles --- */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 260px;
+    background-color: #202124;
+    color: #e8eaed;
+    padding: 15px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease-in-out;
+    z-index: 1000;
+}
+
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.sidebar-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 12px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border: none;
+    background: none;
+    color: inherit;
+    width: 100%;
+    text-align: left;
+}
+
+.sidebar-item:hover {
+    background-color: #3c4043;
+}
+
+.sidebar-section {
+    margin-top: 25px;
+}
+
+.section-title {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #9aa0a6;
+    padding: 0 15px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+#history-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-height: 60vh;
+    overflow-y: auto;
+}
+
+#history-list li {
+    padding: 12px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 0.9rem;
+}
+
+#history-list li.active {
+    background-color: #444649;
+}
+
+#history-list li:hover {
+    background-color: #3c4043;
+}
+
+/* --- Menu Toggle Button --- */
+.menu-button {
+    background: none;
+    border: 1px solid #dfe1e5;
+    border-radius: 50%;
+    color: #5f6368;
+    cursor: pointer;
+    padding: 8px;
+    width: 40px;
+    height: 40px;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.3s, visibility 0.3s;
+}
+
+#menu-toggle-outside {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 999;
+}
+
+#menu-toggle-inside {
+    color: #9aa0a6;
+    border: none;
+}
+
+/* --- State when sidebar is open --- */
+body.sidebar-open .sidebar {
+    transform: translateX(0);
+}
+
+body.sidebar-open .main-content {
+    margin-left: 260px;
+}
+
+body.sidebar-open #menu-toggle-outside {
+    /* FIX: Hides the button and makes it non-clickable */
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* --- New Sidebar Menu Styles --- */
+.sidebar-header h3 {
+    margin: 0;
+    font-weight: 500;
+}
+
+.sidebar-menu {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0 0 0;
+    width: 100%;
+}
+
+.sidebar-menu li a.sidebar-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 12px 15px;
+    border-radius: 8px;
+    color: #e8eaed;
+    text-decoration: none;
+    font-weight: 500;
+    transition: background-color 0.2s;
+}
+
+.sidebar-menu li a.sidebar-item:hover {
+    background-color: #3c4043;
+}
+
+
+
+.sidebar-item i {
+    width: 20px; /* Aligns text neatly */
+    text-align: center;
+}
+
+/* --- AI Resume Builder Page Styles --- */
+.resume-container {
+    width: 100%;
+    background: #fff;
+    padding: 30px 40px;
+    border-radius: 12px;
+    border: 1px solid #dfe1e5;
+    box-shadow: 0 1px 6px rgba(32,33,36,.05);
+}
+
+.resume-container h3 {
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.upload-area {
+    border: 2px dashed #dfe1e5;
+    border-radius: 8px;
+    padding: 40px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.3s, background-color 0.3s;
+}
+
+.upload-area:hover {
+    border-color: #1a73e8;
+    background-color: #f8f9fa;
+}
+
+.upload-area i {
+    font-size: 2.5rem;
+    color: #80868b;
+    margin-bottom: 15px;
+}
+
+.resume-container button {
+    margin-top: 20px;
+    float: right;
+}
+
+.feedback-title {
+    margin-top: 80px; /* Add space after the button */
+}
+
+.feedback-output {
+    margin-top: 15px;
+    padding: 20px;
+    border: 1px solid #dfe1e5;
+    border-radius: 8px;
+    background-color: #f8f9fa;
+    color: #5f6368;
+    min-height: 100px;
+}
+
+/* --- Skill Verification Section --- */
+.skill-verifier {
+    width: 100%;
+    margin-top: 40px;
+    background: #fff;
+    padding: 30px 40px;
+    border-radius: 12px;
+    border: 1px solid #dfe1e5;
+    box-shadow: 0 1px 6px rgba(32,33,36,.05);
+}
+.skill-verifier h2 {
+    margin-top: 0;
+}
+.skill-input-group {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+#skill-to-verify {
+    flex-grow: 1;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #dfe1e5;
+    font-size: 1rem;
+}
+
+/* --- Quiz Modal Styles --- */
+.modal-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+.modal-content {
+    background: white;
+    padding: 30px 40px;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 600px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+.quiz-options {
+    margin: 20px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.quiz-options button {
+    width: 100%;
+    padding: 12px;
+    text-align: left;
+    background-color: #f1f3f4;
+    color: #3c4043;
+    border: 1px solid #dfe1e5;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+.quiz-options button:hover {
+    background-color: #e8eaed;
+}
+.quiz-options button.correct {
+    background-color: #e6f4ea;
+    border-color: #34a853;
+}
+.quiz-options button.incorrect {
+    background-color: #fce8e6;
+    border-color: #ea4335;
+}
+#quiz-feedback {
+    min-height: 24px;
+    font-weight: 500;
+}
+#quiz-next-btn {
+    float: right;
+}
+.hidden {
+    display: none;
+}
+
+/* --- New Resume Builder Layout --- */
+/* --- ADD THESE NEW RULES --- */
+.upload-section, .feedback-section {
+    width: 100%;
+    background: #fff;
+    padding: 30px 40px;
+    border-radius: 12px;
+    border: 1px solid #dfe1e5;
+    box-shadow: 0 1px 6px rgba(32,33,36,.05);
+    margin-top: 25px; /* Adds space between sections */
+    box-sizing: border-box; /* Ensures padding is included in the width */
+}
+
+.upload-section h3, .feedback-section h3 {
+    margin-top: 0;
+}
+.upload-column h3, .feedback-column h3 {
+    margin-top: 0;
+}
+
+/* --- Improved Upload Area --- */
+.upload-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 2px dashed #dfe1e5;
+    border-radius: 8px;
+    padding: 40px 20px;
+    text-align: center;
+    min-height: 200px;
+    transition: border-color 0.3s, background-color 0.3s;
+}
+
+.upload-area i {
+    font-size: 3rem;
+    color: #80868b;
+    margin-bottom: 15px;
+}
+
+#choose-file-btn {
+    margin-top: 20px;
+    padding: 10px 20px;
+    background-color: #f1f3f4;
+    color: #3c4043;
+    border: 1px solid #dfe1e5;
+    font-weight: 500;
+}
+
+#analyze-btn {
+    width: 100%;
+    margin-top: 20px;
+}
+
+/* --- Loading Bar --- */
+.loading-bar-container {
+    text-align: center;
+}
+
+.loader {
+    height: 4px;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    background-color: #e0e0e0;
+    border-radius: 20px;
+    margin-top: 10px;
+}
+
+.loader:before {
+    content: "";
+    position: absolute;
+    left: -50%;
+    height: 4px;
+    width: 40%;
+    background-color: #1a73e8;
+    -webkit-animation: loading 1s linear infinite;
+    animation: loading 1s linear infinite;
+    border-radius: 20px;
+}
+
+@-webkit-keyframes loading {
+    from { left: -50%; width: 30%; }
+    to { left: 100%; width: 30%; }
+}
+@keyframes loading {
+    from { left: -50%; width: 30%; }
+    to { left: 100%; width: 30%; }
+}

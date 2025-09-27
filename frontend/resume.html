@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Mentor Hub - Resume Builder</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <h3>AI Mentor Hub</h3>
+            <button id="menu-toggle-inside" class="menu-button">☰</button>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="index.html" class="sidebar-item">
+                <i class="fas fa-th-large"></i><span>Dashboard</span>
+            </a></li>
+            <li><a href="resume.html" class="sidebar-item active">
+                <i class="fas fa-file-alt"></i><span>AI Resume Builder</span>
+            </a></li>
+            <li><a href="#" class="sidebar-item">
+                <i class="fas fa-history"></i><span>History</span>
+            </a></li>
+        </ul>
+    </nav>
+    
+    <button id="menu-toggle-outside" class="menu-button">☰</button>
+
+    <div class="main-content">
+        <header>
+    <h1>AI Resume Builder</h1>
+    <p>Upload your resume to get instant AI-powered feedback on formatting, keywords, and impact.</p>
+</header>
+
+<div class="upload-section">
+    <h3>1. Upload Your Resume</h3>
+    <div class="upload-area">
+        <i class="fas fa-cloud-upload-alt"></i>
+        <p id="upload-text">Drag & drop your file here</p>
+        <input type="file" id="resume-file-input" accept=".pdf,.docx" hidden>
+        <button id="choose-file-btn">Choose File</button>
+    </div>
+    <button id="analyze-btn">Analyze My Resume</button>
+</div>
+
+<div class="feedback-section">
+    <h3>2. AI Feedback</h3>
+    <div id="feedback-output" class="feedback-output">
+        <div id="loading-bar" class="loading-bar-container hidden">
+            <p>Analyzing...</p>
+            <div class="loader"></div>
+        </div>
+        <p id="feedback-placeholder">Your feedback will appear here once you analyze your resume.</p>
+    </div>
+</div>
+    </div>
+
+    <script src="resume.js"></script>
+</body>
+</html>
